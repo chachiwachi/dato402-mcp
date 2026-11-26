@@ -1,0 +1,45 @@
+{
+  "name": "dato402-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for official Spain & EU open data: BOE, BORME company registry, Spanish and EU-wide public tenders (PLACSP, TED), Spanish and EU grants (BDNS, Funding & Tenders), Catastro, CPI, electricity and fuel prices, tax ID / IBAN / EU VAT validation.",
+  "type": "module",
+  "bin": {
+    "dato402-mcp": "index.js"
+  },
+  "main": "index.js",
+  "files": [
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "spain",
+    "europe",
+    "open-data",
+    "boe",
+    "borme",
+    "public-procurement",
+    "tenders",
+    "grants",
+    "ted",
+    "catastro",
+    "vat",
+    "x402"
+  ],
+  "author": "dato402",
+  "license": "MIT",
+  "homepage": "https://dato402.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chachiwachi/dato402-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chachiwachi/dato402-mcp/issues"
+  }
+}
