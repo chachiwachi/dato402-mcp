@@ -8,12 +8,12 @@ Servidor MCP que da a Claude, Cursor, ChatGPT y cualquier cliente MCP acceso a *
 el **BOE**, el Registro Mercantil (**BORME**), las **licitaciones públicas** de España (PLACSP) y de toda la UE (TED),
 las **subvenciones** españolas (BDNS) y las **ayudas europeas** (Funding & Tenders), el **Catastro**, el **IPC y la actualización de alquileres**,
 el **precio de la luz y de los carburantes**, la validación de **NIF, IBAN e IVA europeo**, los **tipos de cambio del BCE**, festivos y días laborables,
-y comprobaciones de seguridad de dominios.
+comprobaciones de seguridad de dominios, el **Euríbor y una calculadora de hipotecas**, el **calendario fiscal de la AEAT**, el **SMI, el IPREM y el interés legal**, un **geocodificador** oficial, la **población de cada municipio**, el **tiempo de AEMET** y los **terremotos** del IGN.
 
-- **26 herramientas de solo lectura**, con respuesta en JSON y enlace a la fuente oficial.
+- **34 herramientas de solo lectura**, con respuesta en JSON y enlace a la fuente oficial.
 - **Sin clave ni cuenta.**
-- 🆓 **Gratis** las de validación, calendario, divisas, dominios, viajes, luz e IPC (hasta 500 consultas al día).
-- ⭐ **Datos premium** (BORME, BOE, licitaciones, ayudas, Catastro, auditoría web): gratis hasta 100 consultas al día; sin límite pagando cada consulta con [x402](https://x402.org) (USDC en Base). Más información en [dato402.com](https://dato402.com) y en la [especificación OpenAPI](https://dato402.com/openapi.json).
+- 🆓 **Gratis (24)**: validación, calendario, divisas, dominios, viajes, luz, IPC, Euríbor e hipoteca, calendario fiscal, indicadores oficiales, geocodificador, municipios, el tiempo y terremotos (hasta 500 consultas al día).
+- ⭐ **Datos premium (10)** (BORME, BOE, licitaciones, ayudas, Catastro, auditoría web): gratis hasta 100 consultas al día; sin límite pagando cada consulta con [x402](https://x402.org) (USDC en Base). Más información en [dato402.com](https://dato402.com) y en la [especificación OpenAPI](https://dato402.com/openapi.json).
 
 ## Cómo conectarlo
 
@@ -64,6 +64,14 @@ Variable de entorno opcional: `DATO402_MCP_URL` (por defecto `https://dato402.co
 | `airport_search` | 🆓 Gratis | Busca aeropuertos de todo el mundo por código IATA/ICAO, ciudad o nombre, o los más cercanos a unas coordenadas. Devuelve códigos, tipo, país, coordenadas, altitud y si tiene vuelos regulares. |
 | `spain_cpi_rent_update` | 🆓 Gratis | IPC e IRAV oficiales del INE y actualización de alquileres: variación anual del mes, renta actualizada con IPC o IRAV (contratos de vivienda desde mayo de 2023) y variación del IPC entre dos meses cualesquiera desde 1961. |
 | `spain_electricity_price` | 🆓 Gratis | Precio de la luz PVPC hora a hora de hoy o mañana (desde las 20:15) en España: media, mínimo, máximo, horas más baratas y caras y el mejor bloque de N horas seguidas para poner electrodomésticos o cargar el coche. Península, Canarias, Baleares, Ceuta y Melilla. |
+| `spain_euribor` | 🆓 Gratis | Euríbor oficial (medias mensuales del BCE) a 1, 3, 6 y 12 meses: último valor, variación en 12 meses e histórico. El Euríbor a 12 meses es la referencia de las hipotecas variables. |
+| `spain_mortgage_calculator` | 🆓 Gratis | Calculadora de hipoteca: cuota mensual, total pagado, intereses y cuadro de amortización anual, a tipo fijo o variable (Euríbor actual + diferencial). |
+| `spain_tax_calendar_aeat` | 🆓 Gratis | Calendario fiscal de la Agencia Tributaria: plazos de presentación de impuestos (IVA, IRPF, Sociedades, retenciones, declaraciones informativas, impuestos especiales) entre dos fechas, filtrable por modelo (303, 130, 111...) e impuesto. |
+| `spain_official_indicators` | 🆓 Gratis | Indicadores oficiales de España para nóminas, contratos y reclamaciones: salario mínimo (SMI), IPREM, interés legal del dinero, interés de demora tributario y de operaciones comerciales, con la norma del BOE que los fija. |
+| `spain_geocode_address` | 🆓 Gratis | Geocodificador oficial de España (CartoCiudad, IGN): convierte una dirección en coordenadas, código postal, municipio y referencia catastral, o unas coordenadas en la dirección más cercana. |
+| `spain_municipality_population` | 🆓 Gratis | Datos de un municipio español: población oficial del padrón del INE (total, hombres y mujeres), provincia, código INE y puesto por población dentro de su provincia. Búsqueda por nombre, código INE o coordenadas. |
+| `spain_weather_forecast` | 🆓 Gratis | Previsión del tiempo oficial de AEMET para cualquier municipio de España (hasta 7 días): estado del cielo, temperaturas máxima y mínima, probabilidad de lluvia, viento, rachas e índice UV. |
+| `spain_earthquakes` | 🆓 Gratis | Terremotos de los últimos 10 días en España y alrededores según la Red Sísmica del IGN: fecha y hora, magnitud, lugar y coordenadas, filtrables por magnitud y por distancia a un punto. |
 | `spain_company_history` | ⭐ Premium | Historial de actos inscritos de una empresa española en el BORME (constitución, cargos, capital, domicilio, disolución...), del más reciente al más antiguo, con enlace al PDF oficial. |
 | `spain_new_companies` | ⭐ Premium | Empresas españolas recién constituidas según el BORME, filtrables por provincia, fechas y palabras del objeto social (p. ej. software, restaurante). Incluye capital, domicilio y objeto social. Hasta 200 resultados. |
 | `spain_company_filings_by_date` | ⭐ Premium | Actos inscritos publicados en el BORME en una fecha, filtrables por provincia y tipo de acto (p. ej. Disolución, Nombramientos, Situación concursal). Hasta 500 resultados. |
@@ -89,7 +97,7 @@ Variable de entorno opcional: `DATO402_MCP_URL` (por defecto `https://dato402.co
 Todos los datos proceden de fuentes oficiales de datos abiertos y se devuelven con enlace al original:
 Agencia Estatal BOE (BOE y BORME), Ministerio de Hacienda (Plataforma de Contratación del Sector Público), IGAE (BDNS),
 Dirección General del Catastro, INE, Red Eléctrica (REE), Ministerio para la Transición Ecológica (carburantes),
-Comisión Europea (VIES, Funding & Tenders), Oficina de Publicaciones de la UE (TED), Banco Central Europeo, Nager.Date y OurAirports.
+Comisión Europea (VIES, Funding & Tenders), Oficina de Publicaciones de la UE (TED), Banco Central Europeo, Agencia Tributaria, CartoCiudad e Instituto Geográfico Nacional, AEMET, Nager.Date y OurAirports.
 La reutilización sigue las condiciones de cada fuente (Ley 37/2007 y Decisión 2011/833/UE de la Comisión).
 No se hacen búsquedas de personas: el BORME solo se consulta por empresa y se excluyen las secciones del BOE con particulares (edictos judiciales y anuncios particulares).
 
@@ -106,12 +114,12 @@ MIT
 MCP server that gives Claude, Cursor, ChatGPT and any MCP client access to **official Spanish and European open data**:
 the **BOE** official gazette, the **BORME** company registry, **public tenders** in Spain (PLACSP) and across the EU (TED),
 **grants** in Spain (BDNS) and from the EU (Funding & Tenders), **Catastro**, **CPI / rent updates**, **electricity and fuel prices**,
-**Spanish tax ID / IBAN / EU VAT** validation, **ECB exchange rates**, holidays and domain security checks.
+**Spanish tax ID / IBAN / EU VAT** validation, **ECB exchange rates**, holidays, domain security checks, **Euribor and a mortgage calculator**, the **AEAT tax calendar**, **minimum wage, IPREM and legal interest**, an official **geocoder**, **municipality population**, **AEMET weather** and **IGN earthquakes**.
 
-- **26 read-only tools**, JSON output with links to the official source.
+- **34 read-only tools**, JSON output with links to the official source.
 - **No API key, no account.**
-- 🆓 **Free:** validation, calendar, currency, domain, travel, electricity and CPI tools (up to 500 calls per day).
-- ⭐ **Premium data** (company registry, BOE, tenders, grants, Catastro, website audit): 100 free calls per day; unlimited with pay-per-call [x402](https://x402.org) (USDC on Base). See [dato402.com](https://dato402.com) and the [OpenAPI spec](https://dato402.com/openapi.json).
+- 🆓 **Free (24):** validation, calendar, currency, domain, travel, electricity, CPI, Euribor/mortgage, tax calendar, official indicators, geocoding, municipality, weather and earthquake tools (up to 500 calls per day).
+- ⭐ **Premium data (10)** (company registry, BOE, tenders, grants, Catastro, website audit): 100 free calls per day; unlimited with pay-per-call [x402](https://x402.org) (USDC on Base). See [dato402.com](https://dato402.com) and the [OpenAPI spec](https://dato402.com/openapi.json).
 
 ## Connect
 
@@ -141,6 +149,14 @@ the **BOE** official gazette, the **BORME** company registry, **public tenders**
 | `airport_search` | 🆓 Free | Airport search worldwide by IATA/ICAO code, city or name, or nearest airports to coordinates. Returns codes, type, country, coordinates, elevation and scheduled service. |
 | `spain_cpi_rent_update` | 🆓 Free | Spain official inflation (CPI, INE) and rent update calculator: annual CPI or IRAV rental index for a month, updated rent amount, and CPI change between any two months since 1961. |
 | `spain_electricity_price` | 🆓 Free | Spain hourly electricity price (PVPC regulated tariff) for today or tomorrow: average, min, max, cheapest and most expensive hours and best block of N consecutive hours for appliances or EV charging. |
+| `spain_euribor` | 🆓 Free | Official Euribor rates (ECB monthly averages) for 1, 3, 6 and 12 months: latest value, 12-month change and history. 12-month Euribor is the benchmark for Spanish variable-rate mortgages. |
+| `spain_mortgage_calculator` | 🆓 Free | Mortgage calculator for Spain: monthly payment, total paid, total interest and yearly amortization schedule, fixed rate or variable (current Euribor plus spread). |
+| `spain_tax_calendar_aeat` | 🆓 Free | Spanish Tax Agency (AEAT) tax calendar: filing deadlines for VAT, income tax, corporate tax, withholdings and informative returns between two dates, filterable by form number (303, 130, 111...) and tax. |
+| `spain_official_indicators` | 🆓 Free | Official Spanish reference figures for payroll, contracts and claims: minimum wage (SMI), IPREM, legal interest rate, tax late-payment interest and commercial late-payment interest, with the legal source. |
+| `spain_geocode_address` | 🆓 Free | Official Spanish geocoder (CartoCiudad, IGN): address to coordinates, postal code, municipality and cadastral reference, or reverse geocoding from coordinates to the nearest address. |
+| `spain_municipality_population` | 🆓 Free | Spanish municipality data: official INE population register (total, men, women), province, INE code and population rank within its province. Search by name, INE code or coordinates. |
+| `spain_weather_forecast` | 🆓 Free | Official AEMET weather forecast for any Spanish municipality (up to 7 days): sky, max and min temperature, chance of rain, wind, gusts and UV index. |
+| `spain_earthquakes` | 🆓 Free | Earthquakes in Spain and nearby from the last 10 days (IGN national seismic network): time, magnitude, place and coordinates, filterable by magnitude and distance to a point. |
 | `spain_company_history` | ⭐ Premium | Spanish company registry (BORME) history for a company: incorporation, directors and officers, capital changes, address, dissolution. Official Spain business register data with PDF links. |
 | `spain_new_companies` | ⭐ Premium | Newly incorporated Spanish companies from the official business register (BORME), filterable by province, dates and business activity keywords. Capital, address and corporate purpose. Sales leads. |
 | `spain_company_filings_by_date` | ⭐ Premium | All Spanish company registry (BORME) filings published on a date, filterable by province and filing type: dissolutions, insolvency, appointments, capital changes. |
@@ -156,7 +172,7 @@ the **BOE** official gazette, the **BORME** company registry, **public tenders**
 
 Official open-data sources only, returned with a link to the original: Agencia Estatal BOE, Spanish Ministry of Finance (PLACSP), IGAE (BDNS),
 Catastro, INE, Red Eléctrica, Spanish Ministry for the Ecological Transition, European Commission (VIES, Funding & Tenders),
-Publications Office of the EU (TED), European Central Bank, Nager.Date and OurAirports.
+Publications Office of the EU (TED), European Central Bank, Spanish Tax Agency (AEAT), CartoCiudad and IGN, AEMET, Nager.Date and OurAirports.
 No personal-data search: the BORME is searchable by company only, and BOE sections about private individuals are excluded.
 
 ## License
