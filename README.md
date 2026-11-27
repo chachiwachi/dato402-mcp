@@ -1,4 +1,4 @@
-# dato402-mcp — Datos oficiales de España y la UE para agentes de IA
+# dato402-mcp — Datos oficiales de España y Europa para agentes de IA
 
 [![MCP](https://img.shields.io/badge/MCP-server-blue)](https://modelcontextprotocol.io) [![Licencia: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -10,9 +10,14 @@ las **subvenciones** españolas (BDNS) y las **ayudas europeas** (Funding & Tend
 el **precio de la luz y de los carburantes**, la validación de **NIF, IBAN e IVA europeo**, los **tipos de cambio del BCE**, festivos y días laborables,
 comprobaciones de seguridad de dominios, el **Euríbor y una calculadora de hipotecas**, el **calendario fiscal de la AEAT**, el **SMI, el IPREM y el interés legal**, un **geocodificador** oficial, la **población de cada municipio**, el **tiempo de AEMET** y los **terremotos** del IGN.
 
-- **34 herramientas de solo lectura**, con respuesta en JSON y enlace a la fuente oficial.
+Además, los **boletines oficiales autonómicos** (BOCM, BOJA, DOGC, BOPV, DOG y DOE) y los **catastros forales** de Álava, Bizkaia, Gipuzkoa y Navarra;
+**Portugal** (Diário da República, NIF, tiempo del IPMA, festivos y licitaciones), **Francia** (Journal Officiel, empresas, BODACC, licitaciones del BOAMP, catastro, direcciones, municipios y festivos),
+**Italia** (Gazzetta Ufficiale, codice fiscale, partita IVA, festivos y licitaciones) y **Alemania** (Bundesgesetzblatt, tiempo del DWD, festivos y licitaciones),
+y **herramientas para desarrolladores**: paquetes de npm/PyPI/crates, vulnerabilidades (CVE), fin de soporte de software, repositorios de GitHub, cron, subredes IP, hash, UUID y zonas horarias.
+
+- **67 herramientas de solo lectura**, con respuesta en JSON y enlace a la fuente oficial.
 - **Sin clave ni cuenta.**
-- 🆓 **Gratis (24)**: validación, calendario, divisas, dominios, viajes, luz, IPC, Euríbor e hipoteca, calendario fiscal, indicadores oficiales, geocodificador, municipios, el tiempo y terremotos (hasta 500 consultas al día).
+- 🆓 **Gratis (57)**: validación, calendario, divisas, dominios, viajes, luz, IPC, Euríbor e hipoteca, calendario fiscal, indicadores oficiales, geocodificador, municipios, el tiempo, terremotos, boletines autonómicos, catastros forales, todo lo de Portugal, Francia, Italia y Alemania y las herramientas para desarrolladores (hasta 500 consultas al día).
 - ⭐ **Datos premium (10)** (BORME, BOE, licitaciones, ayudas, Catastro, auditoría web): gratis hasta 100 consultas al día; sin límite pagando cada consulta con [x402](https://x402.org) (USDC en Base). Más información en [dato402.com](https://dato402.com) y en la [especificación OpenAPI](https://dato402.com/openapi.json).
 
 ## Cómo conectarlo
@@ -72,6 +77,39 @@ Variable de entorno opcional: `DATO402_MCP_URL` (por defecto `https://dato402.co
 | `spain_municipality_population` | 🆓 Gratis | Datos de un municipio español: población oficial del padrón del INE (total, hombres y mujeres), provincia, código INE y puesto por población dentro de su provincia. Búsqueda por nombre, código INE o coordenadas. |
 | `spain_weather_forecast` | 🆓 Gratis | Previsión del tiempo oficial de AEMET para cualquier municipio de España (hasta 7 días): estado del cielo, temperaturas máxima y mínima, probabilidad de lluvia, viento, rachas e índice UV. |
 | `spain_earthquakes` | 🆓 Gratis | Terremotos de los últimos 10 días en España y alrededores según la Red Sísmica del IGN: fecha y hora, magnitud, lugar y coordenadas, filtrables por magnitud y por distancia a un punto. |
+| `spain_regional_gazettes` | 🆓 Gratis | Boletines oficiales autonómicos: últimas disposiciones del BOCM (Madrid), BOJA (Andalucía), DOGC (Cataluña), BOPV (País Vasco), DOG (Galicia) y DOE (Extremadura), con búsqueda por palabras y enlace oficial. |
+| `spain_basque_navarre_cadastre` | 🆓 Gratis | Catastros forales de Álava, Bizkaia, Gipuzkoa y Navarra (no están en el Catastro estatal): parcela catastral en unas coordenadas, con referencia, superficie y parcelas cercanas. Sin datos de propietarios. |
+| `portugal_diario_republica` | 🆓 Gratis | Diário da República de Portugal del día (Série I: leyes, decretos y resoluciones; Série II: actos administrativos y anuncios), con búsqueda por palabras y enlace oficial. |
+| `portugal_validate_nif` | 🆓 Gratis | Valida un NIF portugués (número de contribuinte) con el dígito de control oficial y dice de qué tipo es: persona física, empresa, administración pública, no residente, herencia... |
+| `portugal_weather_ipma` | 🆓 Gratis | Previsión del tiempo oficial del IPMA para las capitales de distrito de Portugal, Madeira y Azores (hasta 5 días): cielo, temperaturas, probabilidad de lluvia y viento. |
+| `portugal_public_holidays` | 🆓 Gratis | Festivos oficiales de Portugal para un año, nacionales y regionales (Madeira, Azores), filtrables por región ISO 3166-2. |
+| `portugal_public_tenders` | 🆓 Gratis | Licitaciones públicas abiertas en Portugal publicadas en el Diario Oficial de la UE (TED), por palabras, código CPV y fecha, ordenadas por fin de plazo. |
+| `france_journal_officiel` | 🆓 Gratis | Journal Officiel de Francia (JORF) de los últimos días: leyes, decretos, órdenes, nombramientos y avisos, con búsqueda por palabras y naturaleza y enlace a Légifrance. |
+| `france_company_search` | 🆓 Gratis | Empresas de Francia (registro Sirene y RNE): busca por nombre o SIREN/SIRET y devuelve estado, actividad (NAF), categoría, sede, número de establecimientos, tramo de empleados y directivos. |
+| `france_bodacc_announcements` | 🆓 Gratis | BODACC de Francia (equivalente al BORME): anuncios de creaciones, modificaciones, bajas, ventas de negocios, procedimientos concursales y depósito de cuentas, por empresa, SIREN, departamento y tipo. |
+| `france_public_tenders_boamp` | 🆓 Gratis | Licitaciones públicas de Francia del BOAMP (boletín oficial de contratos públicos): objeto, comprador, departamento, tipo y fin de plazo, por palabras, departamento y tipo de contrato. |
+| `france_cadastre_parcel` | 🆓 Gratis | Catastro de Francia (IGN): parcela catastral en unas coordenadas o por municipio, sección y número, con superficie e identificador. Sin datos de propietarios. |
+| `france_geocode_address` | 🆓 Gratis | Geocodificador oficial de Francia (Base Adresse Nationale): dirección a coordenadas, código postal y código INSEE, o coordenadas a la dirección más cercana. |
+| `france_municipality` | 🆓 Gratis | Municipios de Francia: población legal del INSEE, superficie, códigos postales, departamento, región y coordenadas, por nombre, código postal o código INSEE. |
+| `france_public_holidays` | 🆓 Gratis | Festivos oficiales de Francia para un año, nacionales y regionales (Alsacia-Mosela, territorios de ultramar), filtrables por región ISO 3166-2. |
+| `italy_gazzetta_ufficiale` | 🆓 Gratis | Gazzetta Ufficiale de Italia (Serie Generale) del último número: leyes, decretos y resoluciones de ministerios y organismos, con resumen, búsqueda por palabras y enlace oficial. |
+| `italy_validate_codice_fiscale` | 🆓 Gratis | Valida un codice fiscale italiano (letra de control y omocodia) y extrae sexo, fecha de nacimiento y código del municipio o país de nacimiento. También acepta el código numérico de 11 cifras de empresas. |
+| `italy_validate_partita_iva` | 🆓 Gratis | Valida una partita IVA italiana (11 cifras) con el dígito de control oficial y el código de la oficina provincial. |
+| `italy_public_holidays` | 🆓 Gratis | Festivos oficiales de Italia para un año (nacionales y, cuando existen, regionales), filtrables por región ISO 3166-2. |
+| `italy_public_tenders` | 🆓 Gratis | Licitaciones públicas abiertas en Italia publicadas en el Diario Oficial de la UE (TED), por palabras, código CPV y fecha, ordenadas por fin de plazo. |
+| `germany_bundesgesetzblatt` | 🆓 Gratis | Bundesgesetzblatt de Alemania (boletín de leyes federales): leyes y reglamentos de la Parte I o tratados de la Parte II, con tipo, órgano, materia, referencia oficial y búsqueda por palabras. |
+| `germany_weather_dwd` | 🆓 Gratis | Previsión del tiempo del servicio meteorológico alemán (DWD) para cualquier ciudad o punto de Alemania (hasta 10 días): cielo, temperaturas, precipitación, rachas y probabilidad de lluvia. |
+| `germany_public_holidays` | 🆓 Gratis | Festivos oficiales de Alemania para un año, nacionales y de cada estado federado (Bundesland), filtrables por región ISO 3166-2, p. ej. DE-BY (Baviera). |
+| `germany_public_tenders` | 🆓 Gratis | Licitaciones públicas abiertas en Alemania publicadas en el Diario Oficial de la UE (TED), por palabras, código CPV y fecha, ordenadas por fin de plazo. |
+| `package_info` | 🆓 Gratis | Información de un paquete de npm, PyPI, crates.io (Rust), Go, Maven o NuGet: última versión y fecha, licencias, vulnerabilidades conocidas, repositorio, últimas versiones y descargas semanales (npm). |
+| `package_vulnerabilities_osv` | 🆓 Gratis | Vulnerabilidades conocidas (CVE, GHSA) de un paquete o de una versión concreta en npm, PyPI, crates.io, Go, Maven, NuGet, RubyGems o Packagist: gravedad, CVSS, versión que lo corrige y enlace. |
+| `software_end_of_life` | 🆓 Gratis | Fechas de fin de soporte y fin de vida de lenguajes, sistemas operativos, bases de datos y frameworks (Node.js, Python, Ubuntu, PostgreSQL, PHP, Django, React...): estado de cada versión, LTS y última versión. |
+| `github_repo_info` | 🆓 Gratis | Datos públicos de un repositorio de GitHub: estrellas, forks, issues abiertas, lenguaje, licencia, temas, último push, si está archivado y última release. |
+| `cron_next_runs` | 🆓 Gratis | Explica y calcula las próximas ejecuciones de una expresión cron (5 campos, nombres de mes y día, @daily...) en cualquier zona horaria, con hora local y UTC. |
+| `ip_subnet_calculator` | 🆓 Gratis | Calculadora de subredes IPv4 e IPv6: red, broadcast, máscara, wildcard, rango de hosts, número de direcciones, tipo (privada, pública, CGNAT...) y si una IP pertenece a la subred. |
+| `hash_encode_text` | 🆓 Gratis | Hash y codificación de texto: MD5, SHA-1, SHA-256, SHA-512 y SHA3-256, Base64, Base64URL, hexadecimal y codificación URL; también decodifica Base64. |
+| `uuid_generate` | 🆓 Gratis | Genera identificadores únicos: UUID v4 (aleatorio), UUID v7 y ULID (ordenables por fecha, ideales como clave primaria), hasta 100 por llamada. |
+| `timezone_convert` | 🆓 Gratis | Convierte una fecha y hora entre zonas horarias (base IANA, con horario de verano): hora local, desfase UTC y abreviatura en cada zona; sin fecha, la hora actual. |
 | `spain_company_history` | ⭐ Premium | Historial de actos inscritos de una empresa española en el BORME (constitución, cargos, capital, domicilio, disolución...), del más reciente al más antiguo, con enlace al PDF oficial. |
 | `spain_new_companies` | ⭐ Premium | Empresas españolas recién constituidas según el BORME, filtrables por provincia, fechas y palabras del objeto social (p. ej. software, restaurante). Incluye capital, domicilio y objeto social. Hasta 200 resultados. |
 | `spain_company_filings_by_date` | ⭐ Premium | Actos inscritos publicados en el BORME en una fecha, filtrables por provincia y tipo de acto (p. ej. Disolución, Nombramientos, Situación concursal). Hasta 500 resultados. |
@@ -91,13 +129,20 @@ Variable de entorno opcional: `DATO402_MCP_URL` (por defecto `https://dato402.co
 - «¿Cuáles son hoy las horas más baratas de la luz para cargar el coche eléctrico?»
 - «Actualiza un alquiler de 800 € con el índice IRAV.»
 - «¿Es válido el NIF-IVA europeo ESA28015865?»
+- «¿Qué ha publicado hoy el BOJA sobre oposiciones?»
+- «Busca la empresa francesa Airbus y sus últimos anuncios en el BODACC.»
+- «¿Tiene vulnerabilidades conocidas lodash 4.17.15?»
+- «¿Cuándo deja de tener soporte Node.js 20?»
 
 ## Fuentes de datos
 
 Todos los datos proceden de fuentes oficiales de datos abiertos y se devuelven con enlace al original:
 Agencia Estatal BOE (BOE y BORME), Ministerio de Hacienda (Plataforma de Contratación del Sector Público), IGAE (BDNS),
 Dirección General del Catastro, INE, Red Eléctrica (REE), Ministerio para la Transición Ecológica (carburantes),
-Comisión Europea (VIES, Funding & Tenders), Oficina de Publicaciones de la UE (TED), Banco Central Europeo, Agencia Tributaria, CartoCiudad e Instituto Geográfico Nacional, AEMET, Nager.Date y OurAirports.
+Comisión Europea (VIES, Funding & Tenders), Oficina de Publicaciones de la UE (TED), Banco Central Europeo, Agencia Tributaria, CartoCiudad e Instituto Geográfico Nacional, AEMET, Nager.Date y OurAirports;
+boletines autonómicos (BOCM, BOJA, DOGC, BOPV, DOG, DOE), Diputaciones Forales de Álava, Bizkaia y Gipuzkoa y Gobierno de Navarra (INSPIRE);
+INCM e IPMA (Portugal); DILA (JORF, BODACC, BOAMP), INSEE, IGN, Base Adresse Nationale y API Géo (Francia); Istituto Poligrafico e Zecca dello Stato (Italia);
+Ministerio Federal de Justicia y Deutscher Wetterdienst vía Bright Sky (Alemania); deps.dev, OSV.dev, endoflife.date y GitHub.
 La reutilización sigue las condiciones de cada fuente (Ley 37/2007 y Decisión 2011/833/UE de la Comisión).
 No se hacen búsquedas de personas: el BORME solo se consulta por empresa y se excluyen las secciones del BOE con particulares (edictos judiciales y anuncios particulares).
 
@@ -116,9 +161,13 @@ the **BOE** official gazette, the **BORME** company registry, **public tenders**
 **grants** in Spain (BDNS) and from the EU (Funding & Tenders), **Catastro**, **CPI / rent updates**, **electricity and fuel prices**,
 **Spanish tax ID / IBAN / EU VAT** validation, **ECB exchange rates**, holidays, domain security checks, **Euribor and a mortgage calculator**, the **AEAT tax calendar**, **minimum wage, IPREM and legal interest**, an official **geocoder**, **municipality population**, **AEMET weather** and **IGN earthquakes**.
 
-- **34 read-only tools**, JSON output with links to the official source.
+Plus Spanish **regional gazettes** (BOCM, BOJA, DOGC, BOPV, DOG, DOE) and the **Basque Country and Navarre cadastres**; **Portugal** (Diário da República, NIF, IPMA weather, holidays, tenders),
+**France** (Journal Officiel, company search, BODACC, BOAMP tenders, cadastre, geocoding, municipalities, holidays), **Italy** (Gazzetta Ufficiale, codice fiscale, partita IVA, holidays, tenders)
+and **Germany** (Bundesgesetzblatt, DWD weather, holidays, tenders); and **developer tools**: npm/PyPI/crates package info, CVE vulnerabilities, software end-of-life, GitHub repos, cron, IP subnets, hashing, UUIDs and time zones.
+
+- **67 read-only tools**, JSON output with links to the official source.
 - **No API key, no account.**
-- 🆓 **Free (24):** validation, calendar, currency, domain, travel, electricity, CPI, Euribor/mortgage, tax calendar, official indicators, geocoding, municipality, weather and earthquake tools (up to 500 calls per day).
+- 🆓 **Free (57):** validation, calendar, currency, domain, travel, electricity, CPI, Euribor/mortgage, tax calendar, official indicators, geocoding, municipality, weather, earthquakes, regional gazettes, foral cadastres, all Portugal, France, Italy and Germany tools, and developer tools (up to 500 calls per day).
 - ⭐ **Premium data (10)** (company registry, BOE, tenders, grants, Catastro, website audit): 100 free calls per day; unlimited with pay-per-call [x402](https://x402.org) (USDC on Base). See [dato402.com](https://dato402.com) and the [OpenAPI spec](https://dato402.com/openapi.json).
 
 ## Connect
@@ -157,6 +206,39 @@ the **BOE** official gazette, the **BORME** company registry, **public tenders**
 | `spain_municipality_population` | 🆓 Free | Spanish municipality data: official INE population register (total, men, women), province, INE code and population rank within its province. Search by name, INE code or coordinates. |
 | `spain_weather_forecast` | 🆓 Free | Official AEMET weather forecast for any Spanish municipality (up to 7 days): sky, max and min temperature, chance of rain, wind, gusts and UV index. |
 | `spain_earthquakes` | 🆓 Free | Earthquakes in Spain and nearby from the last 10 days (IGN national seismic network): time, magnitude, place and coordinates, filterable by magnitude and distance to a point. |
+| `spain_regional_gazettes` | 🆓 Free | Spanish regional official gazettes: latest provisions from BOCM (Madrid), BOJA (Andalusia), DOGC (Catalonia), BOPV (Basque Country), DOG (Galicia) and DOE (Extremadura), keyword search and official links. |
+| `spain_basque_navarre_cadastre` | 🆓 Free | Basque Country and Navarre land registries (Alava, Bizkaia, Gipuzkoa, Navarra have their own cadastre, not in Spain's national Catastro): cadastral parcel at coordinates with reference, area and nearby parcels. No owner data. |
+| `portugal_diario_republica` | 🆓 Free | Portugal official gazette (Diario da Republica) of the day: Series I laws, decrees and resolutions, or Series II administrative acts and notices, keyword search and official links. |
+| `portugal_validate_nif` | 🆓 Free | Validate a Portuguese tax ID (NIF, numero de contribuinte) with the official check digit and get its type: individual, company, public body, non-resident, estate. |
+| `portugal_weather_ipma` | 🆓 Free | Official IPMA weather forecast for Portuguese district capitals, Madeira and the Azores (up to 5 days): sky, temperatures, chance of rain and wind. |
+| `portugal_public_holidays` | 🆓 Free | Portugal public holidays for any year, national and regional (Madeira, Azores), filterable by ISO 3166-2 region. |
+| `portugal_public_tenders` | 🆓 Free | Open public procurement tenders in Portugal from the EU Official Journal (TED) by keywords, CPV code and date, sorted by deadline. |
+| `france_journal_officiel` | 🆓 Free | France Official Journal (JORF) from recent days: laws, decrees, orders, appointments and notices, searchable by keywords and type, with Legifrance links. |
+| `france_company_search` | 🆓 Free | French company lookup (Sirene and RNE registers) by name or SIREN/SIRET: status, NAF activity, size category, head office, establishments, headcount band and officers. |
+| `france_bodacc_announcements` | 🆓 Free | France BODACC commercial announcements: company creations, changes, deregistrations, business sales, insolvency proceedings and annual accounts filings, by company, SIREN, department and type. |
+| `france_public_tenders_boamp` | 🆓 Free | France public procurement tenders from BOAMP (official public contracts bulletin): subject, buyer, department, type and deadline, by keywords, department and contract type. |
+| `france_cadastre_parcel` | 🆓 Free | France land registry (IGN cadastre): cadastral parcel at coordinates or by municipality, section and number, with area and parcel ID. No owner data. |
+| `france_geocode_address` | 🆓 Free | Official French geocoder (Base Adresse Nationale): address to coordinates, postcode and INSEE code, or reverse geocoding from coordinates. |
+| `france_municipality` | 🆓 Free | French municipality data: INSEE legal population, area, postcodes, department, region and coordinates, by name, postcode or INSEE code. |
+| `france_public_holidays` | 🆓 Free | France public holidays for any year, national and regional (Alsace-Moselle, overseas territories), filterable by ISO 3166-2 region. |
+| `italy_gazzetta_ufficiale` | 🆓 Free | Italy Official Gazette (Gazzetta Ufficiale, Serie Generale) latest issue: laws, decrees and resolutions with summary, keyword search and official links. |
+| `italy_validate_codice_fiscale` | 🆓 Free | Validate an Italian codice fiscale (check letter and omocodia) and decode sex, birth date and birthplace code; also accepts 11-digit company codes. |
+| `italy_validate_partita_iva` | 🆓 Free | Validate an Italian VAT number (partita IVA, 11 digits) with the official check digit and provincial office code. |
+| `italy_public_holidays` | 🆓 Free | Italy public holidays for any year, national and regional where available, filterable by ISO 3166-2 region. |
+| `italy_public_tenders` | 🆓 Free | Open public procurement tenders in Italy from the EU Official Journal (TED) by keywords, CPV code and date, sorted by deadline. |
+| `germany_bundesgesetzblatt` | 🆓 Free | Germany Federal Law Gazette (Bundesgesetzblatt): federal laws and regulations (Part I) or treaties (Part II) with type, issuing body, subject, official citation and keyword search. |
+| `germany_weather_dwd` | 🆓 Free | German Weather Service (DWD) forecast for any German city or point (up to 10 days): sky, temperatures, precipitation, gusts and chance of rain. |
+| `germany_public_holidays` | 🆓 Free | Germany public holidays for any year, national and per federal state (Bundesland), filterable by ISO 3166-2 code such as DE-BY. |
+| `germany_public_tenders` | 🆓 Free | Open public procurement tenders in Germany from the EU Official Journal (TED) by keywords, CPV code and date, sorted by deadline. |
+| `package_info` | 🆓 Free | Package info for npm, PyPI, crates.io, Go, Maven or NuGet: latest version and date, licenses, known vulnerabilities, source repo, recent versions and weekly npm downloads. |
+| `package_vulnerabilities_osv` | 🆓 Free | Known vulnerabilities (CVE, GHSA) for a package or exact version on npm, PyPI, crates.io, Go, Maven, NuGet, RubyGems or Packagist: severity, CVSS, fixed version and link (OSV.dev). |
+| `software_end_of_life` | 🆓 Free | End-of-life and support dates for languages, operating systems, databases and frameworks (Node.js, Python, Ubuntu, PostgreSQL, PHP, Django...): status per version, LTS and latest release. |
+| `github_repo_info` | 🆓 Free | Public GitHub repository stats: stars, forks, open issues, language, license, topics, last push, archived flag and latest release. |
+| `cron_next_runs` | 🆓 Free | Cron expression parser: next run times for a 5-field cron expression (month and day names, @daily macros) in any time zone, local and UTC. |
+| `ip_subnet_calculator` | 🆓 Free | IPv4 and IPv6 subnet calculator: network, broadcast, netmask, wildcard, host range, address count, address type and whether an IP is in the subnet. |
+| `hash_encode_text` | 🆓 Free | Text hashing and encoding: MD5, SHA-1, SHA-256, SHA-512, SHA3-256, Base64, Base64URL, hex and URL encoding; also decodes Base64. |
+| `uuid_generate` | 🆓 Free | Unique ID generator: UUID v4, time-ordered UUID v7 and ULID, up to 100 per call. |
+| `timezone_convert` | 🆓 Free | Time zone converter (IANA database, daylight saving aware): local time, UTC offset and abbreviation in each zone; current time if no date given. |
 | `spain_company_history` | ⭐ Premium | Spanish company registry (BORME) history for a company: incorporation, directors and officers, capital changes, address, dissolution. Official Spain business register data with PDF links. |
 | `spain_new_companies` | ⭐ Premium | Newly incorporated Spanish companies from the official business register (BORME), filterable by province, dates and business activity keywords. Capital, address and corporate purpose. Sales leads. |
 | `spain_company_filings_by_date` | ⭐ Premium | All Spanish company registry (BORME) filings published on a date, filterable by province and filing type: dissolutions, insolvency, appointments, capital changes. |
@@ -172,7 +254,9 @@ the **BOE** official gazette, the **BORME** company registry, **public tenders**
 
 Official open-data sources only, returned with a link to the original: Agencia Estatal BOE, Spanish Ministry of Finance (PLACSP), IGAE (BDNS),
 Catastro, INE, Red Eléctrica, Spanish Ministry for the Ecological Transition, European Commission (VIES, Funding & Tenders),
-Publications Office of the EU (TED), European Central Bank, Spanish Tax Agency (AEAT), CartoCiudad and IGN, AEMET, Nager.Date and OurAirports.
+Publications Office of the EU (TED), European Central Bank, Spanish Tax Agency (AEAT), CartoCiudad and IGN, AEMET, Nager.Date and OurAirports;
+Spanish regional gazettes, the Basque provincial councils and Government of Navarre (INSPIRE); INCM and IPMA (Portugal); DILA (JORF, BODACC, BOAMP), INSEE, IGN, BAN and API Géo (France);
+Istituto Poligrafico e Zecca dello Stato (Italy); German Federal Ministry of Justice and DWD via Bright Sky (Germany); deps.dev, OSV.dev, endoflife.date and GitHub.
 No personal-data search: the BORME is searchable by company only, and BOE sections about private individuals are excluded.
 
 ## License

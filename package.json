@@ -1,7 +1,7 @@
 {
   "name": "dato402-mcp",
   "version": "1.0.0",
-  "description": "Servidor MCP con datos oficiales de España y la UE: BOE, BORME, licitaciones (PLACSP, TED), subvenciones y ayudas UE, Catastro, IPC, luz, NIF/IBAN/IVA. MCP server for official Spain & EU open data.",
+  "description": "Servidor MCP con datos oficiales de España y Europa: BOE y boletines autonómicos, BORME, licitaciones, Catastro, Portugal, Francia, Italia, Alemania y herramientas para desarrolladores. MCP server for official Spain & EU open data.",
   "type": "module",
   "bin": {
     "dato402-mcp": "index.js"
