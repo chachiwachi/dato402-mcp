@@ -13,11 +13,13 @@ comprobaciones de seguridad de dominios, el **Euríbor y una calculadora de hipo
 Además, los **boletines oficiales autonómicos** (BOCM, BOJA, DOGC, BOPV, DOG y DOE) y los **catastros forales** de Álava, Bizkaia, Gipuzkoa y Navarra;
 **Portugal** (Diário da República, NIF, tiempo del IPMA, festivos y licitaciones), **Francia** (Journal Officiel, empresas, BODACC, licitaciones del BOAMP, catastro, direcciones, municipios y festivos),
 **Italia** (Gazzetta Ufficiale, codice fiscale, partita IVA, festivos y licitaciones) y **Alemania** (Bundesgesetzblatt, tiempo del DWD, festivos y licitaciones),
+**los 27 países de la UE** (boletín oficial nacional de 26 países, registros mercantiles de 11 países y búsqueda mundial por LEI, tiempo, terremotos, precio de la luz en 19 países, IPC, vivienda, economía e IVA),
+**utilidades** (importe en letras, códigos de barras e ISBN, sol y luna, distancias, validar email, unidades, datos de países y estadísticas de texto)
 y **herramientas para desarrolladores**: paquetes de npm/PyPI/crates, vulnerabilidades (CVE), fin de soporte de software, repositorios de GitHub, cron, subredes IP, hash, UUID y zonas horarias.
 
-- **67 herramientas de solo lectura**, con respuesta en JSON y enlace a la fuente oficial.
+- **85 herramientas de solo lectura**, con respuesta en JSON y enlace a la fuente oficial.
 - **Sin clave ni cuenta.**
-- 🆓 **Gratis (57)**: validación, calendario, divisas, dominios, viajes, luz, IPC, Euríbor e hipoteca, calendario fiscal, indicadores oficiales, geocodificador, municipios, el tiempo, terremotos, boletines autonómicos, catastros forales, todo lo de Portugal, Francia, Italia y Alemania y las herramientas para desarrolladores (hasta 500 consultas al día).
+- 🆓 **Gratis (75)**: validación, calendario, divisas, dominios, viajes, luz, IPC, Euríbor e hipoteca, calendario fiscal, indicadores oficiales, geocodificador, municipios, el tiempo, terremotos, boletines autonómicos, catastros forales, todo lo de Portugal, Francia, Italia, Alemania y los 27 países de la UE, las utilidades y las herramientas para desarrolladores (hasta 500 consultas al día).
 - ⭐ **Datos premium (10)** (BORME, BOE, licitaciones, ayudas, Catastro, auditoría web): gratis hasta 100 consultas al día; sin límite pagando cada consulta con [x402](https://x402.org) (USDC en Base). Más información en [dato402.com](https://dato402.com) y en la [especificación OpenAPI](https://dato402.com/openapi.json).
 
 ## Cómo conectarlo
@@ -110,6 +112,24 @@ Variable de entorno opcional: `DATO402_MCP_URL` (por defecto `https://dato402.co
 | `hash_encode_text` | 🆓 Gratis | Hash y codificación de texto: MD5, SHA-1, SHA-256, SHA-512 y SHA3-256, Base64, Base64URL, hexadecimal y codificación URL; también decodifica Base64. |
 | `uuid_generate` | 🆓 Gratis | Genera identificadores únicos: UUID v4 (aleatorio), UUID v7 y ULID (ordenables por fecha, ideales como clave primaria), hasta 100 por llamada. |
 | `timezone_convert` | 🆓 Gratis | Convierte una fecha y hora entre zonas horarias (base IANA, con horario de verano): hora local, desfase UTC y abreviatura en cada zona; sin fecha, la hora actual. |
+| `eu_national_official_gazette` | 🆓 Gratis | Últimas publicaciones del boletín oficial nacional de 21 países de la UE: AT, BE, BG, CZ, DK, EE, FI, GR, HR, HU, IE, LT, LU, LV, MT, NL, PL, RO, SE, SI y SK. Título, tipo, referencia, fecha y enlace oficial; filtro por palabras. |
+| `eu_company_registry_search` | 🆓 Gratis | Empresas en registros mercantiles oficiales de la UE: Bélgica, Bulgaria, Chequia, Eslovaquia, Estonia, Finlandia, Francia, Irlanda, Letonia, Lituania y Polonia. Por nombre o número oficial: forma jurídica, estado, fecha de alta, domicilio, actividad y, según país, administradores. |
+| `lei_entity_lookup` | 🆓 Gratis | Entidades jurídicas de cualquier país en el Global LEI Index (GLEIF): busca por razón social o código LEI y devuelve país, forma jurídica, estado, número en el registro mercantil nacional, domicilio legal y sede, estado del LEI y, por código, la matriz directa y la última. |
+| `eu_weather_forecast` | 🆓 Gratis | Previsión del tiempo diaria hasta 10 días para cualquier ciudad o punto de los 27 países de la UE: cielo, temperaturas máxima y mínima, precipitación, viento máximo y dirección, y condiciones actuales. Datos del Instituto Meteorológico de Noruega (MET Norway). |
+| `eu_earthquakes` | 🆓 Gratis | Terremotos recientes en un país de la UE (islas incluidas) o en un radio alrededor de una ciudad o punto, según el EMSC: fecha, magnitud, profundidad, región Flinn-Engdahl, distancia y enlace. Filtra por magnitud mínima y días. |
+| `eu_electricity_price` | 🆓 Gratis | Precio mayorista de la electricidad (mercado diario) por hora en 19 países de la UE: media, mínimo, máximo y horas más baratas y caras en €/MWh y c€/kWh, hoy, mañana o fecha pasada. Zonas DE-LU, FR, NL, BE, AT, PL, CZ, HU, SI, IT-North, DK1/2, SE3/4, bálticos, FI, ES y PT. |
+| `eu_inflation_hicp` | 🆓 Gratis | Inflación armonizada (IPCA/HICP de Eurostat) de un país de la UE: tasa anual general, alimentos, energía, vivienda y suministros, alquiler y servicios del último mes, con la zona euro y la UE para comparar y la serie de los últimos meses. |
+| `eu_house_prices_rents` | 🆓 Gratis | Precios de la vivienda en un país de la UE (índice HPI de Eurostat): variación anual y trimestral total, vivienda nueva y existente, con la media UE y la zona euro, más la evolución del alquiler (IPCA, alquiler efectivo) del último año. |
+| `eu_economy_indicators` | 🆓 Gratis | Panel económico de un país de la UE con Eurostat: PIB (variación anual y trimestral, total y per cápita), paro total y juvenil, deuda y déficit públicos (% PIB), inflación, salario mínimo y población. Cada dato con su periodo y la media de la UE. |
+| `eu_vat_rates` | 🆓 Gratis | Tipos de IVA vigentes en un país de la UE según la base oficial TEDB de la Comisión Europea: tipo general, reducidos, superreducido y parking, con las categorías de bienes y servicios de cada tipo y los tipos regionales (Canarias, Azores, Madeira, Córcega...). |
+| `amount_in_words` | 🆓 Gratis | Importe en letras para facturas, cheques y contratos según las reglas de la RAE (veintiún, cien/ciento, un millón de euros), en euros, dólares o sin moneda, hasta billones. También en inglés. Interpreta 1.234,50 y 1,234.50. |
+| `barcode_isbn_validate` | 🆓 Gratis | Valida códigos de barras e identificadores: EAN-8, EAN-13/GTIN-13, UPC-A, GTIN-14, ISBN-10, ISBN-13 (convierte ISBN-10↔13) e ISSN. Indica el dígito de control correcto, el prefijo GS1 (país u organización que lo asignó) y el área de idioma del ISBN. |
+| `sunrise_sunset` | 🆓 Gratis | Salida y puesta de sol, mediodía solar, crepúsculos civil, náutico y astronómico, duración del día y fase de la luna (iluminación y próximas fases) en cualquier lugar y fecha, en hora local y UTC. Cálculo astronómico NOAA; detecta noche polar y sol de medianoche. |
+| `distance_between_places` | 🆓 Gratis | Distancia en línea recta entre dos lugares o coordenadas (km, millas y millas náuticas; elipsoide WGS84 y haversine), rumbo inicial y final, punto medio y tiempo de vuelo orientativo. Acepta nombres de lugar (geocodifica con OpenStreetMap) o lat/lon. |
+| `email_validate` | 🆓 Gratis | Valida una dirección de correo sin enviar nada: sintaxis (RFC), dominio con MX o A (detecta MX nulo y dominios inexistentes), correo desechable o temporal, proveedor gratuito, dirección de rol (info@, admin@...) y erratas típicas (gmial.com → gmail.com). |
+| `unit_convert` | 🆓 Gratis | Convierte unidades con factores exactos: longitud, masa, volumen (EE. UU. e imperial), área, temperatura, velocidad, presión, energía, potencia (CV, hp), datos (kB frente a KiB, bit/byte), tiempo, ángulo y consumo (l/100 km ↔ mpg). Sin 'a', da todas las equivalencias. |
+| `country_info` | 🆓 Gratis | Ficha de un país por código ISO2/ISO3 o nombre en español o inglés: nombre oficial, capital, monedas, idiomas, prefijo telefónico, dominio, zonas horarias, UE/euro/Schengen/OTAN, población, superficie y PIB (Banco Mundial) y países fronterizos. |
+| `text_statistics` | 🆓 Gratis | Estadísticas exactas de un texto (los LLM cuentan mal porque trabajan con tokens): caracteres, palabras, frases, párrafos, tiempo de lectura, tokens aproximados, idioma (es, en, pt, fr, it, de, ca), legibilidad (Fernández Huerta o Flesch) y palabras más frecuentes. |
 | `spain_company_history` | ⭐ Premium | Historial de actos inscritos de una empresa española en el BORME (constitución, cargos, capital, domicilio, disolución...), del más reciente al más antiguo, con enlace al PDF oficial. |
 | `spain_new_companies` | ⭐ Premium | Empresas españolas recién constituidas según el BORME, filtrables por provincia, fechas y palabras del objeto social (p. ej. software, restaurante). Incluye capital, domicilio y objeto social. Hasta 200 resultados. |
 | `spain_company_filings_by_date` | ⭐ Premium | Actos inscritos publicados en el BORME en una fecha, filtrables por provincia y tipo de acto (p. ej. Disolución, Nombramientos, Situación concursal). Hasta 500 resultados. |
@@ -142,7 +162,9 @@ Dirección General del Catastro, INE, Red Eléctrica (REE), Ministerio para la T
 Comisión Europea (VIES, Funding & Tenders), Oficina de Publicaciones de la UE (TED), Banco Central Europeo, Agencia Tributaria, CartoCiudad e Instituto Geográfico Nacional, AEMET, Nager.Date y OurAirports;
 boletines autonómicos (BOCM, BOJA, DOGC, BOPV, DOG, DOE), Diputaciones Forales de Álava, Bizkaia y Gipuzkoa y Gobierno de Navarra (INSPIRE);
 INCM e IPMA (Portugal); DILA (JORF, BODACC, BOAMP), INSEE, IGN, Base Adresse Nationale y API Géo (Francia); Istituto Poligrafico e Zecca dello Stato (Italia);
-Ministerio Federal de Justicia y Deutscher Wetterdienst vía Bright Sky (Alemania); deps.dev, OSV.dev, endoflife.date y GitHub.
+Ministerio Federal de Justicia y Deutscher Wetterdienst vía Bright Sky (Alemania); deps.dev, OSV.dev, endoflife.date y GitHub;
+boletines oficiales nacionales de 21 países más de la UE, registros mercantiles (PRH, ARES, KRS, e-Äriregister, UR, CRO, Registrų centras, RPO, BCE/KBO, Registro Mercantil de Bulgaria) y GLEIF,
+Eurostat, MET Norway, EMSC, Energy-Charts (Fraunhofer ISE), Energi Data Service, Elering, OMIE, TEDB de la Comisión Europea, Banco Mundial y © OpenStreetMap contributors (Nominatim, ODbL).
 La reutilización sigue las condiciones de cada fuente (Ley 37/2007 y Decisión 2011/833/UE de la Comisión).
 No se hacen búsquedas de personas: el BORME solo se consulta por empresa y se excluyen las secciones del BOE con particulares (edictos judiciales y anuncios particulares).
 
@@ -163,11 +185,12 @@ the **BOE** official gazette, the **BORME** company registry, **public tenders**
 
 Plus Spanish **regional gazettes** (BOCM, BOJA, DOGC, BOPV, DOG, DOE) and the **Basque Country and Navarre cadastres**; **Portugal** (Diário da República, NIF, IPMA weather, holidays, tenders),
 **France** (Journal Officiel, company search, BODACC, BOAMP tenders, cadastre, geocoding, municipalities, holidays), **Italy** (Gazzetta Ufficiale, codice fiscale, partita IVA, holidays, tenders)
-and **Germany** (Bundesgesetzblatt, DWD weather, holidays, tenders); and **developer tools**: npm/PyPI/crates package info, CVE vulnerabilities, software end-of-life, GitHub repos, cron, IP subnets, hashing, UUIDs and time zones.
+and **Germany** (Bundesgesetzblatt, DWD weather, holidays, tenders); **all 27 EU countries** (national official gazettes for 26 countries, company registers for 11 countries plus worldwide LEI lookup, weather, earthquakes, electricity prices in 19 countries, inflation, housing, economy and VAT rates),
+**utilities** (amount in words, barcodes and ISBN, sun and moon times, distances, email validation, unit conversion, country info and text statistics) and **developer tools**: npm/PyPI/crates package info, CVE vulnerabilities, software end-of-life, GitHub repos, cron, IP subnets, hashing, UUIDs and time zones.
 
-- **67 read-only tools**, JSON output with links to the official source.
+- **85 read-only tools**, JSON output with links to the official source.
 - **No API key, no account.**
-- 🆓 **Free (57):** validation, calendar, currency, domain, travel, electricity, CPI, Euribor/mortgage, tax calendar, official indicators, geocoding, municipality, weather, earthquakes, regional gazettes, foral cadastres, all Portugal, France, Italy and Germany tools, and developer tools (up to 500 calls per day).
+- 🆓 **Free (75):** validation, calendar, currency, domain, travel, electricity, CPI, Euribor/mortgage, tax calendar, official indicators, geocoding, municipality, weather, earthquakes, regional gazettes, foral cadastres, all Portugal, France, Italy, Germany and EU-27 tools, utilities and developer tools (up to 500 calls per day).
 - ⭐ **Premium data (10)** (company registry, BOE, tenders, grants, Catastro, website audit): 100 free calls per day; unlimited with pay-per-call [x402](https://x402.org) (USDC on Base). See [dato402.com](https://dato402.com) and the [OpenAPI spec](https://dato402.com/openapi.json).
 
 ## Connect
@@ -239,6 +262,24 @@ and **Germany** (Bundesgesetzblatt, DWD weather, holidays, tenders); and **devel
 | `hash_encode_text` | 🆓 Free | Text hashing and encoding: MD5, SHA-1, SHA-256, SHA-512, SHA3-256, Base64, Base64URL, hex and URL encoding; also decodes Base64. |
 | `uuid_generate` | 🆓 Free | Unique ID generator: UUID v4, time-ordered UUID v7 and ULID, up to 100 per call. |
 | `timezone_convert` | 🆓 Free | Time zone converter (IANA database, daylight saving aware): local time, UTC offset and abbreviation in each zone; current time if no date given. |
+| `eu_national_official_gazette` | 🆓 Free | Latest publications of the national official gazette of 21 EU countries: AT, BE, BG, CZ, DK, EE, FI, GR, HR, HU, IE, LT, LU, LV, MT, NL, PL, RO, SE, SI and SK. Title, type, reference, date and official link; keyword filter. |
+| `eu_company_registry_search` | 🆓 Free | Company search in official EU business registers: Belgium, Bulgaria, Czechia, Slovakia, Estonia, Finland, France, Ireland, Latvia, Lithuania and Poland. By name or official number: legal form, status, registration date, address, activity and, where available, directors. |
+| `lei_entity_lookup` | 🆓 Free | Legal entities from any country in the Global LEI Index (GLEIF): search by legal name or LEI code; returns country, legal form, status, national business register number, legal and HQ address, LEI status and, by code, direct and ultimate parent. |
+| `eu_weather_forecast` | 🆓 Free | Daily weather forecast up to 10 days for any city or point in the 27 EU countries: sky, max/min temperature, precipitation, max wind and direction, plus current conditions. Data from the Norwegian Meteorological Institute (MET Norway). |
+| `eu_earthquakes` | 🆓 Free | Recent earthquakes in an EU country (islands included) or within a radius of a city or point, from EMSC: time, magnitude, depth, Flinn-Engdahl region, distance and event link. Filter by minimum magnitude and days back. |
+| `eu_electricity_price` | 🆓 Free | Hourly day-ahead wholesale electricity price in 19 EU countries: average, min, max, cheapest and most expensive hours in EUR/MWh and c/kWh, for today, tomorrow or a past date. Zones DE-LU, FR, NL, BE, AT, PL, CZ, HU, SI, IT-North, DK1/2, SE3/4, Baltics, FI, ES, PT. |
+| `eu_inflation_hicp` | 🆓 Free | Harmonised inflation (Eurostat HICP) for an EU country: latest annual rate for all items, food, energy, housing and utilities, rents and services, compared with the euro area and the EU, plus the monthly series. |
+| `eu_house_prices_rents` | 🆓 Free | House prices in an EU country (Eurostat HPI): annual and quarterly change for all, new and existing dwellings, compared with the EU and euro area, plus the yearly trend of actual rents from the HICP. |
+| `eu_economy_indicators` | 🆓 Free | Economic dashboard for an EU country from Eurostat: GDP growth (year and quarter, total and per capita), unemployment and youth unemployment, public debt and deficit (% of GDP), inflation, minimum wage and population, each with its period and the EU average. |
+| `eu_vat_rates` | 🆓 Free | Current VAT rates in an EU country from the European Commission's official TEDB database: standard, reduced, super-reduced and parking rates, the goods and services categories for each rate, and regional rates (Canary Islands, Azores, Madeira, Corsica...). |
+| `amount_in_words` | 🆓 Free | Amount in words for invoices, cheques and contracts following Spanish RAE rules (veintiún, cien/ciento, un millón de euros), in euros, dollars or plain numbers, up to trillions. English output too. Parses 1.234,50 and 1,234.50. |
+| `barcode_isbn_validate` | 🆓 Free | Validates barcodes and identifiers: EAN-8, EAN-13/GTIN-13, UPC-A, GTIN-14, ISBN-10, ISBN-13 (converts ISBN-10 to 13 and back) and ISSN. Returns the correct check digit, the GS1 prefix (country or organization that issued it) and the ISBN language area. |
+| `sunrise_sunset` | 🆓 Free | Sunrise, sunset, solar noon, civil/nautical/astronomical twilight, day length and moon phase (illumination and next phases) for any place and date, in local time and UTC. NOAA astronomical algorithm; handles polar night and midnight sun. |
+| `distance_between_places` | 🆓 Free | Straight-line distance between two places or coordinates (km, miles, nautical miles; WGS84 ellipsoid and haversine), initial and final bearing, midpoint and rough flight time. Accepts place names (geocoded with OpenStreetMap) or lat/lon. |
+| `email_validate` | 🆓 Free | Validates an email address without sending anything: RFC syntax, domain with MX or A records (detects null MX and non-existent domains), disposable or temporary email, free provider, role address (info@, admin@...) and common typos (gmial.com to gmail.com). |
+| `unit_convert` | 🆓 Free | Converts units with exact factors: length, mass, volume (US and imperial), area, temperature, speed, pressure, energy, power (hp, PS), data (kB vs KiB, bit/byte), time, angle and fuel economy (l/100 km to mpg). Without 'a' returns every equivalent. |
+| `country_info` | 🆓 Free | Country profile by ISO2/ISO3 code or Spanish/English name: official name, capital, currencies, languages, calling code, TLD, time zones, EU/euro/Schengen/NATO membership, population, area and GDP (World Bank) and bordering countries. |
+| `text_statistics` | 🆓 Free | Exact text statistics (LLMs miscount because they see tokens): characters, words, sentences, paragraphs, reading time, approximate tokens, language (es, en, pt, fr, it, de, ca), readability (Fernández Huerta or Flesch) and most frequent words. |
 | `spain_company_history` | ⭐ Premium | Spanish company registry (BORME) history for a company: incorporation, directors and officers, capital changes, address, dissolution. Official Spain business register data with PDF links. |
 | `spain_new_companies` | ⭐ Premium | Newly incorporated Spanish companies from the official business register (BORME), filterable by province, dates and business activity keywords. Capital, address and corporate purpose. Sales leads. |
 | `spain_company_filings_by_date` | ⭐ Premium | All Spanish company registry (BORME) filings published on a date, filterable by province and filing type: dissolutions, insolvency, appointments, capital changes. |
@@ -256,7 +297,9 @@ Official open-data sources only, returned with a link to the original: Agencia E
 Catastro, INE, Red Eléctrica, Spanish Ministry for the Ecological Transition, European Commission (VIES, Funding & Tenders),
 Publications Office of the EU (TED), European Central Bank, Spanish Tax Agency (AEAT), CartoCiudad and IGN, AEMET, Nager.Date and OurAirports;
 Spanish regional gazettes, the Basque provincial councils and Government of Navarre (INSPIRE); INCM and IPMA (Portugal); DILA (JORF, BODACC, BOAMP), INSEE, IGN, BAN and API Géo (France);
-Istituto Poligrafico e Zecca dello Stato (Italy); German Federal Ministry of Justice and DWD via Bright Sky (Germany); deps.dev, OSV.dev, endoflife.date and GitHub.
+Istituto Poligrafico e Zecca dello Stato (Italy); German Federal Ministry of Justice and DWD via Bright Sky (Germany); deps.dev, OSV.dev, endoflife.date and GitHub;
+national official gazettes of 21 more EU countries, national company registers and GLEIF, Eurostat, MET Norway, EMSC, Energy-Charts (Fraunhofer ISE),
+Energi Data Service, Elering, OMIE, the European Commission TEDB, the World Bank and © OpenStreetMap contributors (Nominatim, ODbL).
 No personal-data search: the BORME is searchable by company only, and BOE sections about private individuals are excluded.
 
 ## License
