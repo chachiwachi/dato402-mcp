@@ -20,7 +20,7 @@ y **herramientas para desarrolladores**: paquetes de npm/PyPI/crates, vulnerabil
 - **85 herramientas de solo lectura**, con respuesta en JSON y enlace a la fuente oficial.
 - **Sin clave ni cuenta.**
 - 🆓 **Gratis (75)**: validación, calendario, divisas, dominios, viajes, luz, IPC, Euríbor e hipoteca, calendario fiscal, indicadores oficiales, geocodificador, municipios, el tiempo, terremotos, boletines autonómicos, catastros forales, todo lo de Portugal, Francia, Italia, Alemania y los 27 países de la UE, las utilidades y las herramientas para desarrolladores (hasta 500 consultas al día).
-- ⭐ **Datos premium (10)** (BORME, BOE, licitaciones, ayudas, Catastro, auditoría web): gratis hasta 100 consultas al día; sin límite pagando cada consulta con [x402](https://x402.org) (USDC en Base). Más información en [dato402.com](https://dato402.com) y en la [especificación OpenAPI](https://dato402.com/openapi.json).
+- ⭐ **Datos premium (10)** (BORME, BOE, licitaciones, ayudas, Catastro, auditoría web): gratis hasta 20 consultas al día; sin límite pagando cada consulta con [x402](https://x402.org) (USDC en Base). Más información en [dato402.com](https://dato402.com) y en la [especificación OpenAPI](https://dato402.com/openapi.json).
 
 ## Cómo conectarlo
 
@@ -191,7 +191,7 @@ and **Germany** (Bundesgesetzblatt, DWD weather, holidays, tenders); **all 27 EU
 - **85 read-only tools**, JSON output with links to the official source.
 - **No API key, no account.**
 - 🆓 **Free (75):** validation, calendar, currency, domain, travel, electricity, CPI, Euribor/mortgage, tax calendar, official indicators, geocoding, municipality, weather, earthquakes, regional gazettes, foral cadastres, all Portugal, France, Italy, Germany and EU-27 tools, utilities and developer tools (up to 500 calls per day).
-- ⭐ **Premium data (10)** (company registry, BOE, tenders, grants, Catastro, website audit): 100 free calls per day; unlimited with pay-per-call [x402](https://x402.org) (USDC on Base). See [dato402.com](https://dato402.com) and the [OpenAPI spec](https://dato402.com/openapi.json).
+- ⭐ **Premium data (10)** (company registry, BOE, tenders, grants, Catastro, website audit): 20 free calls per day; unlimited with pay-per-call [x402](https://x402.org) (USDC on Base). See [dato402.com](https://dato402.com) and the [OpenAPI spec](https://dato402.com/openapi.json).
 
 ## Connect
 
